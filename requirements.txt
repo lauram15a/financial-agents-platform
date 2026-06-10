@@ -1,0 +1,15 @@
+# Core
+openai>=1.40.0
+
+# Azure Auth (Managed Identity / DefaultAzureCredential)
+azure-identity>=1.17.0
+azure-core>=1.30.0
+
+# Utils
+pyyaml>=6.0
+requests>=2.31.0
+typing-extensions>=4.8.0
+jsonschema>=4.21.0
+
+# opcional pero útil
+python-dotenv>=1.0.1
