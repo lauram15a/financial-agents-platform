@@ -4,18 +4,9 @@ import logging
 from typing import Optional
 from .clients import Clients
 
+import logging
+
 logger = logging.getLogger(__name__)
-
-if not logger.handlers:
-    import sys
-    handler = logging.StreamHandler(sys.stdout)
-    handler.setFormatter(
-        logging.Formatter("%(asctime)s | %(levelname)s | %(name)s | %(message)s")
-    )
-    logger.addHandler(handler)
-
-logger.setLevel(logging.INFO)
-logger.propagate = False
 
 _client: Optional[Clients] = None
 

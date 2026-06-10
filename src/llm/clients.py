@@ -30,17 +30,9 @@ except Exception:
     get_blob_storage = None
 
 
+import logging
+
 logger = logging.getLogger(__name__)
-
-if not logger.handlers:
-    _handler = logging.StreamHandler(sys.stdout)
-    _handler.setFormatter(
-        logging.Formatter("%(asctime)s | %(levelname)s | %(name)s | %(message)s")
-    )
-    logger.addHandler(_handler)
-
-logger.setLevel(logging.INFO)
-logger.propagate = False
 
 logger.info("[AUTH] Inicializando cliente central de Azure (clients.py cargado)")
 

@@ -6,14 +6,13 @@ from flask import Flask, request, jsonify
 
 
 # -----------------------------
-# 1. Runtime de ejecución (UNA SOLA VEZ)
+# 1. Runtime (UNA sola vez por ejecución)
 # -----------------------------
 def crear_runtime():
     timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
 
     base_dir = Path("output") / f"output_{timestamp}"
     log_dir = base_dir / "log"
-
     log_dir.mkdir(parents=True, exist_ok=True)
 
     return {
@@ -28,18 +27,28 @@ RUNTIME = crear_runtime()
 
 
 # -----------------------------
-# 2. Logging global
+# 2. Logging global (SIN timestamps)
 # -----------------------------
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(levelname)s | %(message)s",
-    handlers=[
-        logging.FileHandler(RUNTIME["log_file"], encoding="utf-8"),
-        logging.StreamHandler(),
-    ],
-)
+LOG_FORMAT = "%(levelname)s | %(message)s"
+formatter = logging.Formatter(LOG_FORMAT)
+
+file_handler = logging.FileHandler(RUNTIME["log_file"], encoding="utf-8")
+file_handler.setFormatter(formatter)
+
+console_handler = logging.StreamHandler()
+console_handler.setFormatter(formatter)
+
+# 🔥 limpiar handlers previos (IMPORTANTE)
+root = logging.getLogger()
+if root.handlers:
+    root.handlers.clear()
+
+root.setLevel(logging.INFO)
+root.addHandler(file_handler)
+root.addHandler(console_handler)
 
 logger = logging.getLogger(__name__)
+
 
 logger.info("[BOOT] Inicializando aplicación Flask")
 logger.info("[BOOT] Directorio de ejecución: %s", RUNTIME["base_dir"])
@@ -75,7 +84,7 @@ def run():
 
     logger.info("[ORCHESTRATOR] Enviando input al sistema de agentes")
 
-    # Placeholder (aquí luego conectas orchestrator real)
+    # Placeholder (luego conectarás KYCRiskPipeline)
     result = {
         "input": user_input,
         "status": "procesado",
